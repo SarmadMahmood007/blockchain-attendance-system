@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChainGuard BAMS | Decentralized Attendance</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="cube"></div>
+        <div class="cube"></div>
+        <div class="cube"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h2>ChainGuard</h2>
+                <p class="tagline">BAMS v3.0</p>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="departments">
+                    <i data-lucide="building"></i>
+                    <span>Departments</span>
+                </button>
+                <button class="nav-item" data-tab="classes">
+                    <i data-lucide="book-open"></i>
+                    <span>Classes</span>
+                </button>
+                <button class="nav-item" data-tab="students">
+                    <i data-lucide="user-circle"></i>
+                    <span>Students</span>
+                </button>
+                <button class="nav-item" data-tab="attendance">
+                    <i data-lucide="clipboard-check"></i>
+                    <span>Attendance</span>
+                </button>
+                <button class="nav-item" data-tab="validation">
+                    <i data-lucide="shield-check"></i>
+                    <span>Validation</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span>System Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <i data-lucide="layers" class="title-icon"></i>
+                    <h1 id="pageTitle">Department Management</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" title="Notifications">
+                        <i data-lucide="bell"></i>
+                    </button>
+                    <button class="icon-btn" title="Settings">
+                        <i data-lucide="settings"></i>
+                    </button>
+                    <div class="user-avatar">
+                        <i data-lucide="user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Container -->
+            <div class="content-wrapper">
+                <!-- DEPARTMENTS -->
+                <section id="departments" class="content-section active">
+                    <div class="action-panel">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="plus-circle"></i>
+                                <h3>Create Department</h3>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="deptName" placeholder="Department name" class="modern-input">
+                                <button onclick="createDepartment()" class="btn-gradient">
+                                    <i data-lucide="send"></i> Create
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="search"></i>
+                                <h3>Search Departments</h3>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="deptSearch" placeholder="Search by name..." class="modern-input">
+                                <button onclick="searchDepartments()" class="btn-outline">
+                                    <i data-lucide="search"></i> Search
+                                </button>
+                                <button onclick="loadDepartments()" class="btn-success">
+                                    <i data-lucide="refresh-ccw"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-grid" id="departmentsList"></div>
+                </section>
+
+                <!-- CLASSES -->
+                <section id="classes" class="content-section">
+                    <div class="action-panel">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="plus-circle"></i>
+                                <h3>Create Class</h3>
+                            </div>
+                            <div class="input-group">
+                                <select id="classDeptSelect" class="modern-select">
+                                    <option value="">Select Department</option>
+                                </select>
+                                <input type="text" id="className" placeholder="Class name" class="modern-input">
+                                <button onclick="createClass()" class="btn-gradient">
+                                    <i data-lucide="send"></i> Create
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="search"></i>
+                                <h3>Search Classes</h3>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="classSearch" placeholder="Search classes..." class="modern-input">
+                                <button onclick="searchClasses()" class="btn-outline">
+                                    <i data-lucide="search"></i> Search
+                                </button>
+                                <button onclick="loadClasses()" class="btn-success">
+                                    <i data-lucide="refresh-ccw"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-grid" id="classesList"></div>
+                </section>
+
+                <!-- STUDENTS -->
+                <section id="students" class="content-section">
+                    <div class="action-panel">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="user-plus"></i>
+                                <h3>Add Student</h3>
+                            </div>
+                            <div class="input-group multi-row">
+                                <select id="studentDeptSelect" onchange="loadClassesForStudent()" class="modern-select">
+                                    <option value="">Select Department</option>
+                                </select>
+                                <select id="studentClassSelect" class="modern-select">
+                                    <option value="">Select Class</option>
+                                </select>
+                                <input type="text" id="studentName" placeholder="Student name" class="modern-input">
+                                <input type="text" id="studentRoll" placeholder="Roll number" class="modern-input">
+                                <button onclick="createStudent()" class="btn-gradient full-width">
+                                    <i data-lucide="user-check"></i> Add Student
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="search"></i>
+                                <h3>Search Students</h3>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="studentSearch" placeholder="Name or roll number..." class="modern-input">
+                                <button onclick="searchStudents()" class="btn-outline">
+                                    <i data-lucide="search"></i> Search
+                                </button>
+                                <button onclick="loadStudents()" class="btn-success">
+                                    <i data-lucide="refresh-ccw"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-grid" id="studentsList"></div>
+                </section>
+
+                <!-- ATTENDANCE -->
+                <section id="attendance" class="content-section">
+                    <div class="action-panel">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="calendar"></i>
+                                <h3>Mark Attendance</h3>
+                            </div>
+                            <div class="input-group">
+                                <select id="attDeptSelect" onchange="loadClassesForAttendance()" class="modern-select">
+                                    <option value="">Select Department</option>
+                                </select>
+                                <select id="attClassSelect" onchange="loadStudentsForAttendance()" class="modern-select">
+                                    <option value="">Select Class</option>
+                                </select>
+                                <button onclick="loadTodayAttendance()" class="btn-gradient">
+                                    <i data-lucide="play"></i> Load Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="attendanceList" class="attendance-container"></div>
+
+
+                    <div id="attendanceHistory" class="data-grid"></div>
+                </section>
+
+                <!-- VALIDATION -->
+                <section id="validation" class="content-section">
+                    <div class="action-panel">
+                        <div class="panel-card validation-card">
+                            <div class="panel-header">
+                                <i data-lucide="shield-check"></i>
+                                <h3>System Validation</h3>
+                            </div>
+                            <p class="description">Verify blockchain integrity across all departments, classes, and student records.</p>
+                            <button onclick="validateSystem()" class="btn-gradient large">
+                                <i data-lucide="zap"></i> Run Full Validation
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="validationResults"></div>
+
+                    <div class="action-panel">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <i data-lucide="link"></i>
+                                <h3>View Blockchain</h3>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="blockchainDeptId" placeholder="Department ID" class="modern-input">
+                                <input type="text" id="blockchainClassId" placeholder="Class ID" class="modern-input">
+                                <input type="text" id="blockchainStudentId" placeholder="Student ID" class="modern-input">
+                                <button onclick="viewStudentBlockchain()" class="btn-outline">
+                                    <i data-lucide="git-branch"></i> View Chain
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="blockchainView"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal()">
+                <i data-lucide="x"></i>
+            </button>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="statusMessage" class="toast"></div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
